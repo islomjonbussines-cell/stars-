@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="uz">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stars Premium Platform</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100%;
+    }
+
+    html, body, #app {
+      height: 100%;
+      width: 100%;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .auth-container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      max-width: 450px;
+      width: 100%;
+    }
+
+    .auth-container h1 {
+      color: #667eea;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .auth-container p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .main-container {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px 30px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .header-left h1 {
+      color: #667eea;
+      font-size: 26px;
+      margin-bottom: 5px;
+    }
+
+    .header-left p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .balance-display {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .logout-btn {
+      background: #dc3545;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #c82333;
+      transform: scale(1.05);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      width: 100%;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: scale(1.02);
+    }
+
+    .btn-primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #667eea;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      text-align: center;
+      width: 100%;
+      margin-top: 15px;
+      text-decoration: underline;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .menu-card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .menu-card .icon {
+      font-size: 56px;
+      margin-bottom: 15px;
+    }
+
+    .menu-card h3 {
+      color: #333;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .menu-card p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .content-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+
+    .content-box h2 {
+      color: #667eea;
+      margin-bottom: 25px;
+      font-size: 26px;
+    }
+
+    .back-btn {
+      background: #6c757d;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .back-btn:hover {
+      background: #5a6268;
+    }
+
+    .tariff-card {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      border-left: 5px solid #667eea;
+    }
+
+    .tariff-card h4 {
+      color: #667eea;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .tariff-card p {
+      color: #666;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+
+    .order-card {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .order-card.pending {
+      border-left: 5px solid #ffc107;
+    }
+
+    .order-card.approved {
+      border-left: 5px solid #28a745;
+    }
+
+    .order-card.rejected {
+      border-left: 5px solid #dc3545;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .status-badge.pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-badge.approved {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-badge.rejected {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 5px;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 5px;
+    }
+
+    .payment-proof-img {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 12px;
+      margin: 15px 0;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .payment-proof-img:hover {
+      transform: scale(1.02);
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      padding: 20px 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+      z-index: 1000;
+      max-width: 400px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(500px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .notification.success {
+      border-left: 5px solid #28a745;
+    }
+
+    .notification.error {
+      border-left: 5px solid #dc3545;
+    }
+
+    .notification.info {
+      border-left: 5px solid #17a2b8;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+    }
+
+    .empty-state .icon {
+      font-size: 72px;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+
+    .empty-state h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .stat-card h3 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .telegram-link {
+      display: inline-block;
+      background: #0088cc;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 15px;
+      transition: all 0.3s;
+    }
+
+    .telegram-link:hover {
+      background: #006699;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div id="app"></div>
+  <script>
+    const defaultConfig = {
+      platform_name: "⭐ Stars Premium",
+      admin_telegram: "@islomxon_admin",
+      welcome_message: "Premium tariflarni sotib oling va yulduzlar bilan to'ldiring",
+      primary_color: "#667eea",
+      secondary_color: "#764ba2"
+    };
+
+    let currentUser = null;
+    let currentView = 'auth';
+    let authMode = 'login';
+    let allData = [];
+
+    const ADMIN_USERNAME = 'islomaka';
+    const ADMIN_PASSWORD = 'islom444';
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allData = data;
+        render();
+      }
+    };
+
+    async function initApp() {
+      const result = await window.dataSdk.init(dataHandler);
+      if (!result.isOk) {
+        showNotification('Xatolik: Ma\'lumotlar bazasiga ulanib bo\'lmadi', 'error');
+      }
+      
+      const savedUser = localStorage.getItem('currentUser');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        currentView = 'menu';
+      }
+      
+      render();
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      
+      if (!currentUser) {
+        app.innerHTML = renderAuth();
+      } else {
+        app.innerHTML = renderMain();
+      }
+    }
+
+    function renderAuth() {
+      const config = window.elementSdk?.config || defaultConfig;
+      
+      if (authMode === 'login') {
+        return `
+          <div class="auth-container">
+            <h1>${config.platform_name}</h1>
+            <p>Hisobingizga kiring</p>
+            
+            <form onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label for="login-username">👤 Foydalanuvchi nomi:</label>
+                <input type="text" id="login-username" required placeholder="username">
+              </div>
+              
+              <div class="form-group">
+                <label for="login-password">🔒 Parol:</label>
+                <input type="password" id="login-password" required placeholder="********">
+              </div>
+              
+              <button type="submit" class="btn-primary">🚀 Kirish</button>
+            </form>
+            
+            <button class="btn-secondary" onclick="authMode='register'; render();">
+              Hali ro'yxatdan o'tmaganmisiz? Ro'yxatdan o'ting
+            </button>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="auth-container">
+            <h1>${config.platform_name}</h1>
+            <p>Yangi hisob yarating</p>
+            
+            <form onsubmit="handleRegister(event)">
+              <div class="form-group">
+                <label for="reg-fullname">👤 To'liq ismingiz:</label>
+                <input type="text" id="reg-fullname" required placeholder="Ism Familiya">
+              </div>
+              
+              <div class="form-group">
+                <label for="reg-telegram">📱 Telegram username:</label>
+                <input type="text" id="reg-telegram" required placeholder="@username" pattern="@.*">
+              </div>
+              
+              <div class="form-group">
+                <label for="reg-username">👤 Foydalanuvchi nomi:</label>
+                <input type="text" id="reg-username" required placeholder="username">
+              </div>
+              
+              <div class="form-group">
+                <label for="reg-password">🔒 Parol:</label>
+                <input type="password" id="reg-password" required placeholder="********" minlength="6">
+              </div>
+              
+              <button type="submit" class="btn-primary">✅ Ro'yxatdan O'tish</button>
+            </form>
+            
+            <button class="btn-secondary" onclick="authMode='login'; render();">
+              Hisobingiz bormi? Kirish
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      
+      // Admin tekshiruvi
+      if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+        currentUser = {
+          id: 'admin',
+          username: ADMIN_USERNAME,
+          full_name: 'Administrator',
+          role: 'admin',
+          telegram: defaultConfig.admin_telegram
+        };
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        currentView = 'menu';
+        showNotification('✅ Admin sifatida kirdingiz!', 'success');
+        render();
+        return;
+      }
+      
+      // Oddiy foydalanuvchi tekshiruvi
+      const user = allData.find(u => u.type === 'user' && u.username === username && u.password === password);
+      
+      if (user) {
+        currentUser = {
+          id: user.id,
+          username: user.username,
+          full_name: user.full_name,
+          telegram: user.telegram,
+          role: 'user',
+          balance: user.balance || 0
+        };
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        currentView = 'menu';
+        showNotification(`✅ Xush kelibsiz, ${user.full_name}!`, 'success');
+        render();
+      } else {
+        showNotification('❌ Noto\'g\'ri login yoki parol!', 'error');
+      }
+    }
+
+    async function handleRegister(event) {
+      event.preventDefault();
+      
+      const fullName = document.getElementById('reg-fullname').value.trim();
+      const telegram = document.getElementById('reg-telegram').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+      
+      if (!telegram.startsWith('@')) {
+        showNotification('❌ Telegram @ belgisi bilan boshlanishi kerak!', 'error');
+        return;
+      }
+      
+      // Username mavjudligini tekshirish
+      const existingUser = allData.find(u => u.type === 'user' && u.username === username);
+      if (existingUser) {
+        showNotification('❌ Bu foydalanuvchi nomi band!', 'error');
+        return;
+      }
+      
+      const newUser = {
+        id: 'user_' + Date.now(),
+        type: 'user',
+        username: username,
+        password: password,
+        full_name: fullName,
+        telegram: telegram,
+        role: 'user',
+        balance: 0,
+        created_at: new Date().toISOString()
+      };
+      
+      const result = await window.dataSdk.create(newUser);
+      
+      if (result.isOk) {
+        showNotification('✅ Ro\'yxatdan muvaffaqiyatli o\'tdingiz! Endi kirish mumkin.', 'success');
+        authMode = 'login';
+        render();
+      } else {
+        showNotification('❌ Xatolik yuz berdi. Qaytadan urinib ko\'ring.', 'error');
+      }
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      currentView = 'auth';
+      authMode = 'login';
+      localStorage.removeItem('currentUser');
+      showNotification('👋 Tizimdan chiqdingiz', 'info');
+      render();
+    }
+
+    function renderMain() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const userData = allData.find(u => u.id === currentUser.id);
+      const currentBalance = userData?.balance || currentUser.balance || 0;
+      
+      let content = `
+        <div class="main-container">
+          <div class="header">
+            <div class="header-left">
+              <h1>${config.platform_name}</h1>
+              <p>👤 ${currentUser.full_name} ${currentUser.role === 'admin' ? '(Admin)' : ''}</p>
+            </div>
+            <div class="header-right">
+              ${currentUser.role === 'user' ? `<div class="balance-display">💰 ${currentBalance.toLocaleString()} so'm</div>` : ''}
+              <button class="logout-btn" onclick="handleLogout()">🚪 Chiqish</button>
+            </div>
+          </div>
+      `;
+      
+      if (currentView === 'menu') {
+        content += renderMenu();
+      } else if (currentView === 'add-balance') {
+        if (window.showPaymentForm) {
+          content += renderPaymentForm();
+        } else {
+          content += renderAddBalance();
+        }
+      } else if (currentView === 'buy-tariff') {
+        content += renderBuyTariff();
+      } else if (currentView === 'confirm-order') {
+        content += renderConfirmOrder();
+      } else if (currentView === 'my-orders') {
+        content += renderMyOrders();
+      } else if (currentView === 'admin-tariffs') {
+        content += renderAdminTariffs();
+      } else if (currentView === 'add-tariff') {
+        content += renderAddTariff();
+      } else if (currentView === 'admin-orders') {
+        content += renderAdminOrders();
+      } else if (currentView === 'admin-stats') {
+        content += renderAdminStats();
+      }
+      
+      content += '</div>';
+      return content;
+    }
+
+    function renderMenu() {
+      if (currentUser.role === 'admin') {
+        return `
+          <div class="menu-grid">
+            <div class="menu-card" onclick="currentView='admin-tariffs'; render();">
+              <div class="icon">⚙️</div>
+              <h3>Tariflar</h3>
+              <p>Tariflarni qo'shish va boshqarish</p>
+            </div>
+            <div class="menu-card" onclick="currentView='admin-orders'; render();">
+              <div class="icon">📦</div>
+              <h3>Buyurtmalar</h3>
+              <p>To'lovlarni tasdiqlash</p>
+            </div>
+            <div class="menu-card" onclick="currentView='admin-stats'; render();">
+              <div class="icon">📊</div>
+              <h3>Statistika</h3>
+              <p>Umumiy ma'lumotlar</p>
+            </div>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="menu-grid">
+            <div class="menu-card" onclick="currentView='add-balance'; render();">
+              <div class="icon">💰</div>
+              <h3>Hisob To'ldirish</h3>
+              <p>Balansingizni to'ldiring</p>
+            </div>
+            <div class="menu-card" onclick="currentView='buy-tariff'; render();">
+              <div class="icon">⭐</div>
+              <h3>Tarif Sotib Olish</h3>
+              <p>Premium tariflarni ko'ring</p>
+            </div>
+            <div class="menu-card" onclick="currentView='my-orders'; render();">
+              <div class="icon">📦</div>
+              <h3>Buyurtmalarim</h3>
+              <p>Sizning buyurtmalaringiz</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderAddBalance() {
+      const config = window.elementSdk?.config || defaultConfig;
+      
+      return `
+        <div class="content-box">
+          <button class="back-btn" onclick="currentView='menu'; render();">← Orqaga</button>
+          <h2>💰 Hisob To'ldirish</h2>
+          
+          <div style="margin-bottom: 30px; padding: 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white;">
+            <h3 style="color: white; margin-bottom: 15px; font-size: 20px;">💳 To'lov Kartasi</h3>
+            <p style="font-size: 20px; font-weight: 600; letter-spacing: 2px; margin-bottom: 10px;">8600 4905 4063 1353</p>
+            <p style="font-size: 18px; opacity: 0.95; margin-bottom: 5px;">📛 Taiba Burxonova</p>
+            <p style="font-size: 14px; opacity: 0.8; margin-top: 15px;">Bu kartaga pul o'tkazing</p>
+          </div>
+          
+          <button class="btn-primary" onclick="window.showPaymentForm=true; render();" style="margin-bottom: 20px;">✅ To'lov Qildim</button>
+          
+          <div style="margin-top: 30px; padding: 25px; background: #f8f9fa; border-radius: 12px; border-left: 5px solid #667eea;">
+            <h3 style="color: #667eea; margin-bottom: 15px;">📝 Qanday To'ldirish Kerak:</h3>
+            <p style="color: #666; margin-bottom: 8px;">1. Yuqoridagi kartaga pul o'tkazing</p>
+            <p style="color: #666; margin-bottom: 8px;">2. "To'lov Qildim" tugmasini bosing</p>
+            <p style="color: #666; margin-bottom: 8px;">3. Qancha to'lov qildingizni kiriting</p>
+            <p style="color: #666; margin-bottom: 8px;">4. "Chekni Yuklash" tugmasini bosing</p>
+            <p style="color: #666;">5. Telegram ochiladi - Admin ${config.admin_telegram} ga chek yuboring</p>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderPaymentForm() {
+      const config = window.elementSdk?.config || defaultConfig;
+      
+      return `
+        <div class="content-box">
+          <button class="back-btn" onclick="window.showPaymentForm=false; render();">← Orqaga</button>
+          <h2>💰 To'lov Ma'lumotlari</h2>
+          
+          <form onsubmit="handlePaymentSubmit(event)">
+            <div class="form-group">
+              <label for="payment-amount">💵 Qancha To'lov Qildingiz? (so'm):</label>
+              <input type="number" id="payment-amount" required min="1000" step="1000" placeholder="50000">
+            </div>
+            
+            <button type="submit" class="btn-primary" id="submit-payment-btn">📱 Chekni Yuklash</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function handlePaymentSubmit(event) {
+      event.preventDefault();
+      
+      const amount = parseInt(document.getElementById('payment-amount').value);
+      const submitBtn = document.getElementById('submit-payment-btn');
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Yuborilmoqda...';
+      
+      const balanceRequest = {
+        id: 'balance_' + Date.now(),
+        type: 'balance_request',
+        user_id: currentUser.id,
+        username: currentUser.username,
+        full_name: currentUser.full_name,
+        telegram: currentUser.telegram,
+        amount: amount,
+        payment_proof: null,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      };
+      
+      const result = await window.dataSdk.create(balanceRequest);
+      
+      if (result.isOk) {
+        showNotification('✅ So\'rov yuborildi! Endi Telegramda chek yuboring.', 'success');
+        
+        // Telegram ochish - admin bilan chat
+        const config = window.elementSdk?.config || defaultConfig;
+        const message = `Salom! Men ${currentUser.full_name} (@${currentUser.username}). ${amount.toLocaleString()} so'm to'ldirish uchun to'lov chekini yuboraman.`;
+        const telegramUrl = `https://t.me/${config.admin_telegram.replace('@', '')}?text=${encodeURIComponent(message)}`;
+        window.open(telegramUrl, '_blank', 'noopener noreferrer');
+        
+        window.showPaymentForm = false;
+        
+        setTimeout(() => {
+          currentView = 'menu';
+          render();
+        }, 2000);
+      } else {
+        showNotification('❌ Xatolik yuz berdi!', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '📱 Chekni Yuklash';
+      }
+    }
+
+    function renderBuyTariff() {
+      const tariffs = allData.filter(item => item.type === 'tariff');
+      const userData = allData.find(u => u.id === currentUser.id);
+      const currentBalance = userData?.balance || 0;
+      
+      let content = `
+        <div class="content-box">
+          <button class="back-btn" onclick="currentView='menu'; render();">← Orqaga</button>
+          <h2>⭐ Tarif Sotib Olish</h2>
+          <p style="color: #666; margin-bottom: 25px;">Sizning balansingiz: <strong>${currentBalance.toLocaleString()} so'm</strong></p>
+      `;
+      
+      if (tariffs.length === 0) {
+        content += `
+          <div class="empty-state">
+            <div class="icon">⭐</div>
+            <h3>Hozircha Tariflar Yo'q</h3>
+            <p>Tez orada tariflar qo'shiladi</p>
+          </div>
+        `;
+      } else {
+        tariffs.forEach(tariff => {
+          const canAfford = currentBalance >= tariff.price;
+          const categoryEmoji = tariff.category === 'stars' ? '⭐' : '💎';
+          const detailText = tariff.category === 'stars' 
+            ? `${tariff.stars_count} Stars` 
+            : `${tariff.duration_months} oy Premium`;
+          
+          content += `
+            <div class="tariff-card">
+              <h4>${categoryEmoji} ${tariff.name}</h4>
+              <p>📊 ${detailText}</p>
+              <p style="font-size: 26px; font-weight: bold; color: #667eea; margin: 15px 0;">💰 ${tariff.price.toLocaleString()} so'm</p>
+              ${canAfford 
+                ? `<button class="btn-primary" onclick="buyTariff('${tariff.__backendId}')">✅ Sotib Olish</button>`
+                : `<button class="btn-primary" disabled>💸 Balans Yetarli Emas</button>`
+              }
+            </div>
+          `;
+        });
+      }
+      
+      content += '</div>';
+      return content;
+    }
+    
+    function renderConfirmOrder() {
+      const tariff = allData.find(t => t.__backendId === window.currentTariffToBuy);
+      
+      if (!tariff) {
+        currentView = 'buy-tariff';
+        render();
+        return '';
+      }
+      
+      const categoryEmoji = tariff.category === 'stars' ? '⭐' : '💎';
+      const detailText = tariff.category === 'stars' 
+        ? `${tariff.stars_count} Stars` 
+        : `${tariff.duration_months} oy Premium`;
+      
+      return `
+        <div class="content-box">
+          <button class="back-btn" onclick="currentView='buy-tariff'; render();">← Orqaga</button>
+          <h2>✅ Buyurtmani Tasdiqlash</h2>
+          
+          <div class="tariff-card">
+            <h4>${categoryEmoji} ${tariff.name}</h4>
+            <p>📊 ${detailText}</p>
+            <p style="font-size: 26px; font-weight: bold; color: #667eea; margin: 15px 0;">💰 ${tariff.price.toLocaleString()} so'm</p>
+          </div>
+          
+          <form onsubmit="confirmOrder(event)">
+            <div class="form-group">
+              <label for="recipient-username">👤 Qabul qiluvchi Telegram username:</label>
+              <input type="text" id="recipient-username" required placeholder="@username" pattern="@.*">
+              <p style="color: #666; font-size: 13px; margin-top: 8px;">Tarifni kimga yuborishni xohlaysiz?</p>
+            </div>
+            
+            <button type="submit" class="btn-primary" id="confirm-order-btn">✅ Buyurtma Berish</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function buyTariff(tariffId) {
+      const tariff = allData.find(t => t.__backendId === tariffId);
+      const userData = allData.find(u => u.id === currentUser.id);
+      
+      if (!tariff || !userData) return;
+      
+      if (userData.balance < tariff.price) {
+        showNotification('❌ Balansingiz yetarli emas!', 'error');
+        return;
+      }
+      
+      // Qabul qiluvchini so'rash
+      window.currentTariffToBuy = tariffId;
+      currentView = 'confirm-order';
+      render();
+    }
+    
+    async function confirmOrder(event) {
+      event.preventDefault();
+      
+      const recipient = document.getElementById('recipient-username').value.trim();
+      const submitBtn = document.getElementById('confirm-order-btn');
+      
+      if (!recipient.startsWith('@')) {
+        showNotification('❌ Telegram @ belgisi bilan boshlanishi kerak!', 'error');
+        return;
+      }
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Buyurtma berilmoqda...';
+      
+      const tariff = allData.find(t => t.__backendId === window.currentTariffToBuy);
+      const userData = allData.find(u => u.id === currentUser.id);
+      
+      if (!tariff || !userData) {
+        showNotification('❌ Xatolik!', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✅ Buyurtma Berish';
+        return;
+      }
+      
+      const order = {
+        id: 'order_' + Date.now(),
+        type: 'order',
+        user_id: currentUser.id,
+        username: currentUser.username,
+        full_name: currentUser.full_name,
+        telegram: currentUser.telegram,
+        tariff_name: tariff.name,
+        tariff_price: tariff.price,
+        recipient: recipient,
+        category: tariff.category,
+        stars_count: tariff.stars_count || null,
+        duration_months: tariff.duration_months || null,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      };
+      
+      const orderResult = await window.dataSdk.create(order);
+      
+      if (orderResult.isOk) {
+        // Balansni yangilash
+        userData.balance = (userData.balance || 0) - tariff.price;
+        await window.dataSdk.update(userData);
+        
+        currentUser.balance = userData.balance;
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        
+        showNotification('✅ Buyurtma muvaffaqiyatli berildi!', 'success');
+        setTimeout(() => {
+          currentView = 'my-orders';
+          render();
+        }, 2000);
+      } else {
+        showNotification('❌ Xatolik yuz berdi!', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✅ Buyurtma Berish';
+      }
+    }
+
+    function renderMyOrders() {
+      const orders = allData.filter(item => item.type === 'order' && item.user_id === currentUser.id);
+      
+      let content = `
+        <div class="content-box">
+          <button class="back-btn" onclick="currentView='menu'; render();">← Orqaga</button>
+          <h2>📦 Mening Buyurtmalarim</h2>
+      `;
+      
+      if (orders.length === 0) {
+        content += `
+          <div class="empty-state">
+            <div class="icon">📦</div>
+            <h3>Hali Buyurtmalar Yo'q</h3>
+            <p>Birinchi buyurtmangizni bering!</p>
+          </div>
+        `;
+      } else {
+        orders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).forEach(order => {
+          const statusTexts = {
+            pending: '⏳ Jarayonda',
+            approved: '✅ Tasdiqlangan',
+            rejected: '❌ Rad Etildi'
+          };
+          
+          const statusDescriptions = {
+            pending: '🔄 Buyurtmangiz ko\'rib chiqilmoqda. Admin tez orada tasdiqlab yuboradi.',
+            approved: '🎉 Buyurtmangiz muvaffaqiyatli tasdiqlandi va yuborildi!',
+            rejected: '💔 Buyurtmangiz rad etildi. Pul hisobingizga qaytarildi.'
+          };
+          
+          const categoryEmoji = order.category === 'stars' ? '⭐' : '💎';
+          const detailText = order.category === 'stars' 
+            ? `${order.stars_count} Stars` 
+            : `${order.duration_months} oy Premium`;
+          
+          content += `
+            <div class="order-card ${order.status}">
+              <h4>${categoryEmoji} ${order.tariff_name}</h4>
+              <p>📊 ${detailText}</p>
+              <p>👤 Qabul qiluvchi: ${order.recipient}</p>
+              <p>💰 Summa: ${order.tariff_price.toLocaleString()} so'm</p>
+              <p>📅 Sana: ${new Date(order.created_at).toLocaleString('uz-UZ')}</p>
+              
+              <div style="margin: 15px 0; padding: 15px; background: ${order.status === 'pending' ? '#fff3cd' : order.status === 'approved' ? '#d4edda' : '#f8d7da'}; border-radius: 10px;">
+                <p style="margin: 0; color: #333; font-weight: 600; font-size: 15px;">${statusDescriptions[order.status]}</p>
+              </div>
+              
+              <span class="status-badge ${order.status}">${statusTexts[order.status]}</span>
+            </div>
+          `;
+        });
+      }
+      
+      content += '</div>';
+      return content;
+    }
+
+    function renderAdminTariffs() {
+      const starsTariffs = allData.filter(item => item.type === 'tariff' && item.category === 'stars');
+      const premiumTariffs = allData.filter(item => item.type === 'tariff' && item.category === 'premium');
+      
+      let content = `
+        <div class="content-box">
+          <button class="back-btn" onclick="currentView='menu'; render();">← Orqaga</button>
+          <h2>⚙️ Tariflar Boshqaruvi</h2>
+          
+          <h3 style="margin: 25px 0 15px 0; color: #667eea;">⭐ Stars Tariflar</h3>
+          <button class="btn-primary" onclick="currentView='add-tariff'; window.tariffCat='stars'; render();" style="max-width: 300px;">+ Yangi Stars Tarif</button>
+          ${starsTariffs.length === 0 ? '<p style="color: #999; margin: 15px 0;">Hali Stars tariflar yo\'q</p>' : ''}
+          ${starsTariffs.map(tariff => `
+            <div class="tariff-card">
+              <h4>⭐ ${tariff.name}</h4>
+              <p>📊 ${tariff.stars_count} Stars</p>
+              <p style="font-size: 22px; font-weight: bold; color: #667eea;">💰 ${tariff.price.toLocaleString()} so'm</p>
+              <button class="btn-danger" onclick="deleteTariff('${tariff.__backendId}')">🗑 O'chirish</button>
+            </div>
+          `).join('')}
+          
+          <h3 style="margin: 40px 0 15px 0; color: #667eea;">💎 Premium Tariflar</h3>
+          <button class="btn-primary" onclick="currentView='add-tariff'; window.tariffCat='premium'; render();" style="max-width: 300px;">+ Yangi Premium Tarif</button>
+          ${premiumTariffs.length === 0 ? '<p style="color: #999; margin: 15px 0;">Hali Premium tariflar yo\'q</p>' : ''}
+          ${premiumTariffs.map(tariff => `
+            <div class="tariff-card">
+              <h4>💎 ${tariff.name}</h4>
+              <p>📊 ${tariff.duration_months} oy</p>
+              <p style="font-size: 22px; font-weight: bold; color: #667eea;">💰 ${tariff.price.toLocaleString()} so'm</p>
+              <button class="btn-danger" onclick="deleteTariff('${tariff.__backendId}')">🗑 O'chirish</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      
+      return content;
+    }
+
+    function renderAddTariff() {
+      const category = window.tariffCat || 'stars';
+      
+      return `
+        <div class="content-box">
+          <button class="back-btn" onclick="currentView='admin-tariffs'; render();">← Orqaga</button>
+          <h2>${category === 'stars' ? '⭐ Stars' : '💎 Premium'} Tarif Qo'shish</h2>
+          
+          <form onsubmit="submitTariff(event, '${category}')">
+            <div class="form-group">
+              <label>Tarif Nomi:</label>
+              <input type="text" id="tariff-name" required placeholder="100 Stars Paketi">
+            </div>
+            
+            ${category === 'stars' ? `
+            <div class="form-group">
+              <label>Stars Soni:</label>
+              <input type="number" id="stars-count" min="1" required placeholder="100">
+            </div>
+            ` : `
+            <div class="form-group">
+              <label>Davomiyligi (oylar):</label>
+              <input type="number" id="duration-months" min="1" max="12" required placeholder="1">
+            </div>
+            `}
+            
+            <div class="form-group">
+              <label>Narxi (so'm):</label>
+              <input type="number" id="tariff-price" min="1000" step="1000" required placeholder="50000">
+            </div>
+            
+            <button type="submit" class="btn-primary">✅ Qo'shish</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function submitTariff(event, category) {
+      event.preventDefault();
+      
+      const name = document.getElementById('tariff-name').value;
+      const price = parseInt(document.getElementById('tariff-price').value);
+      
+      const tariff = {
+        id: 'tariff_' + Date.now(),
+        type: 'tariff',
+        category: category,
+        name: name,
+        price: price,
+        created_at: new Date().toISOString()
+      };
+      
+      if (category === 'stars') {
+        tariff.stars_count = parseInt(document.getElementById('stars-count').value);
+        tariff.duration_months = null;
+      } else {
+        tariff.duration_months = parseInt(document.getElementById('duration-months').value);
+        tariff.stars_count = null;
+      }
+      
+      const result = await window.dataSdk.create(tariff);
+      
+      if (result.isOk) {
+        showNotification('✅ Tarif qo\'shildi!', 'success');
+        setTimeout(() => {
+          currentView = 'admin-tariffs';
+          render();
+        }, 1500);
+      } else {
+        showNotification('❌ Xatolik!', 'error');
+      }
+    }
+
+    async function deleteTariff(tariffId) {
+      const tariff = allData.find(t => t.__backendId === tariffId);
+      if (!tariff) return;
+      
+      const result = await window.dataSdk.delete(tariff);
+      
+      if (result.isOk) {
+        showNotification('✅ Tarif o\'chirildi', 'success');
+      } else {
+        showNotification('❌ Xatolik!', 'error');
+      }
+    }
+
+    function renderAdminOrders() {
+      const balanceRequests = allData.filter(item => item.type === 'balance_request' && item.status === 'pending');
+      const allOrders = allData.filter(item => item.type === 'order');
+      
+      let content = `
+        <div class="content-box">
+          <button class="back-btn" onclick="currentView='menu'; render();">← Orqaga</button>
+          <h2>📦 Buyurtmalar va To'lovlar</h2>
+          
+          <h3 style="margin: 25px 0 15px 0; color: #ffc107;">⏳ To'lov Tasdiqlash Kerak (${balanceRequests.length})</h3>
+      `;
+      
+      if (balanceRequests.length === 0) {
+        content += '<p style="color: #999;">Yangi to\'lov so\'rovlari yo\'q</p>';
+      } else {
+        balanceRequests.forEach(req => {
+          content += `
+            <div class="order-card pending">
+              <h4>💰 Hisob To'ldirish So'rovi</h4>
+              <p>👤 Foydalanuvchi: ${req.full_name} (@${req.username})</p>
+              <p>📱 Telegram: ${req.telegram}</p>
+              <p>💵 Summa: ${req.amount.toLocaleString()} so'm</p>
+              <p>📅 Sana: ${new Date(req.created_at).toLocaleString('uz-UZ')}</p>
+              <p style="color: #0088cc; font-weight: 600; margin-top: 10px;">📲 Chek Telegram ${req.telegram} dan keladi</p>
+              <div style="margin-top: 15px;">
+                <button class="btn-success" onclick="approveBalance('${req.__backendId}')">✅ Tasdiqlash</button>
+                <button class="btn-danger" onclick="rejectBalance('${req.__backendId}')">❌ Rad Etish</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+      
+      content += `
+        <h3 style="margin: 40px 0 15px 0; color: #667eea;">📦 Barcha Buyurtmalar (${allOrders.length})</h3>
+      `;
+      
+      if (allOrders.length === 0) {
+        content += '<p style="color: #999;">Hali buyurtmalar yo\'q</p>';
+      } else {
+        allOrders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).forEach(order => {
+          const statusTexts = {
+            pending: '⏳ Kutilmoqda',
+            approved: '✅ Tasdiqlangan',
+            rejected: '❌ Rad Etildi'
+          };
+          
+          const categoryEmoji = order.category === 'stars' ? '⭐' : '💎';
+          const detailText = order.category === 'stars' 
+            ? `${order.stars_count} Stars` 
+            : `${order.duration_months} oy Premium`;
+          
+          content += `
+            <div class="order-card ${order.status}">
+              <h4>${categoryEmoji} ${order.tariff_name}</h4>
+              <p>📊 ${detailText}</p>
+              <p>👤 Foydalanuvchi: ${order.full_name} (@${order.username})</p>
+              <p>📱 Telegram: ${order.telegram}</p>
+              <p>👤 Qabul qiluvchi: ${order.recipient}</p>
+              <p>💰 Summa: ${order.tariff_price.toLocaleString()} so'm</p>
+              <p>📅 Sana: ${new Date(order.created_at).toLocaleString('uz-UZ')}</p>
+              <span class="status-badge ${order.status}">${statusTexts[order.status]}</span>
+              ${order.status === 'pending' ? `
+                <div style="margin-top: 15px;">
+                  <button class="btn-success" onclick="approveOrder('${order.__backendId}')">✅ Bajarildi</button>
+                  <button class="btn-danger" onclick="rejectOrder('${order.__backendId}')">❌ Rad Etish</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+      }
+      
+      content += '</div>';
+      return content;
+    }
+
+    async function approveBalance(requestId) {
+      const request = allData.find(r => r.__backendId === requestId);
+      if (!request) return;
+      
+      const user = allData.find(u => u.id === request.user_id);
+      if (!user) {
+        showNotification('❌ Foydalanuvchi topilmadi!', 'error');
+        return;
+      }
+      
+      // Balansni yangilash
+      user.balance = (user.balance || 0) + request.amount;
+      await window.dataSdk.update(user);
+      
+      // So'rovni tasdiqlangan deb belgilash
+      request.status = 'approved';
+      await window.dataSdk.update(request);
+      
+      showNotification(`✅ ${user.full_name}ning hisobiga ${request.amount.toLocaleString()} so'm qo'shildi!`, 'success');
+    }
+
+    async function rejectBalance(requestId) {
+      const request = allData.find(r => r.__backendId === requestId);
+      if (!request) return;
+      
+      request.status = 'rejected';
+      await window.dataSdk.update(request);
+      
+      showNotification('❌ To\'lov rad etildi', 'info');
+    }
+
+    async function approveOrder(orderId) {
+      const order = allData.find(o => o.__backendId === orderId);
+      if (!order) return;
+      
+      order.status = 'approved';
+      await window.dataSdk.update(order);
+      
+      showNotification(`✅ Buyurtma tasdiqlandi! ${order.recipient} ga yuborildi.`, 'success');
+    }
+
+    async function rejectOrder(orderId) {
+      const order = allData.find(o => o.__backendId === orderId);
+      if (!order) return;
+      
+      // Buyurtmani rad etish va pulni qaytarish
+      const user = allData.find(u => u.id === order.user_id);
+      if (user) {
+        user.balance = (user.balance || 0) + order.tariff_price;
+        await window.dataSdk.update(user);
+      }
+      
+      order.status = 'rejected';
+      await window.dataSdk.update(order);
+      
+      showNotification(`❌ Buyurtma rad etildi. ${order.tariff_price.toLocaleString()} so'm qaytarildi.`, 'info');
+    }
+
+    function renderAdminStats() {
+      const users = allData.filter(item => item.type === 'user');
+      const orders = allData.filter(item => item.type === 'order');
+      const completedOrders = orders.filter(o => o.status === 'approved');
+      const totalRevenue = completedOrders.reduce((sum, order) => sum + (order.tariff_price || 0), 0);
+      const pendingBalanceReqs = allData.filter(item => item.type === 'balance_request' && item.status === 'pending').length;
+      
+      let content = `
+        <div class="content-box">
+          <button class="back-btn" onclick="currentView='menu'; render();">← Orqaga</button>
+          <h2>📊 Statistika</h2>
+          
+          <div class="stat-grid">
+            <div class="stat-card">
+              <h3>${users.length}</h3>
+              <p>👥 Foydalanuvchilar</p>
+            </div>
+            
+            <div class="stat-card">
+              <h3>${orders.length}</h3>
+              <p>📦 Jami Buyurtmalar</p>
+            </div>
+            
+            <div class="stat-card">
+              <h3>${completedOrders.length}</h3>
+              <p>✅ Bajarilgan</p>
+            </div>
+            
+            <div class="stat-card">
+              <h3>${totalRevenue.toLocaleString()}</h3>
+              <p>💰 Daromad (so'm)</p>
+            </div>
+            
+            <div class="stat-card">
+              <h3>${pendingBalanceReqs}</h3>
+              <p>⏳ Kutilayotgan To'lovlar</p>
+            </div>
+          </div>
+          
+          <h3 style="margin: 40px 0 20px 0; color: #667eea;">👥 Barcha Foydalanuvchilar</h3>
+      `;
+      
+      if (users.length === 0) {
+        content += '<p style="color: #999;">Hali foydalanuvchilar yo\'q</p>';
+      } else {
+        users.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).forEach((user, index) => {
+          content += `
+            <div class="order-card" style="border-left: 5px solid #28a745;">
+              <h4>👤 ${index + 1}. ${user.full_name}</h4>
+              <p>📱 Username: @${user.username}</p>
+              <p>📲 Telegram: ${user.telegram}</p>
+              <p>💰 Balans: ${(user.balance || 0).toLocaleString()} so'm</p>
+              <p>📅 Ro'yxatdan o'tgan: ${new Date(user.created_at).toLocaleString('uz-UZ')}</p>
+            </div>
+          `;
+        });
+      }
+      
+      content += '</div>';
+      return content;
+    }
+
+    function showNotification(message, type) {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.innerHTML = `<p style="margin: 0; color: #333; font-size: 15px;">${message}</p>`;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.remove();
+      }, 4000);
+    }
+
+    async function onConfigChange(config) {
+      render();
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                window.elementSdk.config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["platform_name", config.platform_name || defaultConfig.platform_name],
+          ["admin_telegram", config.admin_telegram || defaultConfig.admin_telegram],
+          ["welcome_message", config.welcome_message || defaultConfig.welcome_message]
+        ])
+      });
+    }
+
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b4f94a860c69250',t:'MTc2NjkwOTQyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
